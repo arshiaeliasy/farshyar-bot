@@ -1,0 +1,27 @@
+[Unit]
+Description=Farshyar Divar auto-reply bot
+Documentation=file:///opt/farshyar-bot/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=farshyar
+Group=farshyar
+WorkingDirectory=/opt/farshyar-bot
+EnvironmentFile=/opt/farshyar-bot/.env
+ExecStart=/usr/bin/python3 /opt/farshyar-bot/run.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/farshyar-bot/bot.log
+StandardError=append:/var/log/farshyar-bot/bot.log
+
+# سخت‌سازی امنیتی
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/farshyar-bot/data /var/log/farshyar-bot
+
+[Install]
+WantedBy=multi-user.target
